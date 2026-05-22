@@ -1,0 +1,125 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "sa-fashion-1",
+      "description": "Fashion influencer in Sandton",
+      "imageUrl": "https://picsum.photos/seed/safash1/600/800",
+      "imageHint": "fashion sandton"
+    },
+    {
+      "id": "sa-tech-1",
+      "description": "Tech reviewer in Cape Town",
+      "imageUrl": "https://picsum.photos/seed/satech1/800/450",
+      "imageHint": "tech capetown"
+    },
+    {
+      "id": "sa-food-1",
+      "description": "Food creator in Durban",
+      "imageUrl": "https://picsum.photos/seed/safood1/600/800",
+      "imageHint": "food durban"
+    },
+    {
+      "id": "sa-finance-1",
+      "description": "Finance expert in Pretoria",
+      "imageUrl": "https://picsum.photos/seed/safin1/600/600",
+      "imageHint": "finance pretoria"
+    },
+    {
+      "id": "sa-culture-1",
+      "description": "Cultural influencer in Giyani",
+      "imageUrl": "https://picsum.photos/seed/sacult1/600/800",
+      "imageHint": "culture giyani"
+    },
+    {
+      "id": "sa-nature-1",
+      "description": "Nature creator in Mthatha",
+      "imageUrl": "https://picsum.photos/seed/sanat1/600/800",
+      "imageHint": "nature mthatha"
+    },
+    {
+      "id": "sa-agri-1",
+      "description": "Agriculture influencer in Bloemfontein",
+      "imageUrl": "https://picsum.photos/seed/saagri1/600/800",
+      "imageHint": "agriculture bloemfontein"
+    },
+    {
+      "id": "sa-edu-1",
+      "description": "Education creator in Mbombela",
+      "imageUrl": "https://picsum.photos/seed/saedu1/600/800",
+      "imageHint": "education mbombela"
+    },
+    {
+      "id": "sa-village-1",
+      "description": "Village life in Kuruman",
+      "imageUrl": "https://picsum.photos/seed/savill1/600/800",
+      "imageHint": "village kuruman"
+    },
+    {
+      "id": "sa-lifestyle-1",
+      "description": "Lifestyle in Mahikeng",
+      "imageUrl": "https://picsum.photos/seed/samahi1/600/800",
+      "imageHint": "lifestyle mahikeng"
+    },
+    {
+      "id": "avatar-lerato",
+      "description": "Avatar for Lerato",
+      "imageUrl": "https://picsum.photos/seed/lerato/100/100",
+      "imageHint": "woman portrait"
+    },
+    {
+      "id": "avatar-sipho",
+      "description": "Avatar for Sipho",
+      "imageUrl": "https://picsum.photos/seed/sipho/100/100",
+      "imageHint": "man portrait"
+    },
+    {
+      "id": "avatar-nadia",
+      "description": "Avatar for Nadia",
+      "imageUrl": "https://picsum.photos/seed/nadia/100/100",
+      "imageHint": "woman portrait"
+    },
+    {
+      "id": "avatar-thabo",
+      "description": "Avatar for Thabo",
+      "imageUrl": "https://picsum.photos/seed/thabo/100/100",
+      "imageHint": "man portrait"
+    },
+    {
+      "id": "avatar-bongani",
+      "description": "Avatar for Bongani",
+      "imageUrl": "https://picsum.photos/seed/bongani/100/100",
+      "imageHint": "man portrait"
+    },
+    {
+      "id": "avatar-palesa",
+      "description": "Avatar for Palesa",
+      "imageUrl": "https://picsum.photos/seed/palesa/100/100",
+      "imageHint": "woman portrait"
+    },
+    {
+      "id": "avatar-johan",
+      "description": "Avatar for Johan",
+      "imageUrl": "https://picsum.photos/seed/johan/100/100",
+      "imageHint": "man portrait"
+    },
+    {
+      "id": "avatar-nomusa",
+      "description": "Avatar for Nomusa",
+      "imageUrl": "https://picsum.photos/seed/nomusa/100/100",
+      "imageHint": "woman portrait"
+    },
+    {
+      "id": "avatar-kabelo",
+      "description": "Avatar for Kabelo",
+      "imageUrl": "https://picsum.photos/seed/kabelo/100/100",
+      "imageHint": "man portrait"
+    },
+    {
+      "id": "avatar-tumi",
+      "description": "Avatar for Tumi",
+      "imageUrl": "https://picsum.photos/seed/tumi/100/100",
+      "imageHint": "woman portrait"
+    }
+  ]
+}

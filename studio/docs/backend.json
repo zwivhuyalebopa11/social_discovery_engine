@@ -1,0 +1,66 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile information for marketers and creators.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "role": { "type": "string", "enum": ["marketer", "creator"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "email", "role"]
+    },
+    "Creator": {
+      "title": "Creator",
+      "description": "Detailed profile for a South African influencer.",
+      "type": "object",
+      "properties": {
+        "creatorId": { "type": "string" },
+        "name": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "platforms": { "type": "array", "items": { "type": "string" } },
+        "followerCounts": { "type": "object" },
+        "nicheTags": { "type": "array", "items": { "type": "string" } },
+        "location": { "type": "string" },
+        "engagementStats": { "type": "object" }
+      },
+      "required": ["creatorId", "name", "location"]
+    },
+    "CampaignPost": {
+      "title": "CampaignPost",
+      "description": "A verified social media post from a past South African campaign.",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string" },
+        "creatorId": { "type": "string" },
+        "platform": { "type": "string", "enum": ["TikTok", "Instagram", "YouTube"] },
+        "brand": { "type": "string" },
+        "caption": { "type": "string" },
+        "metrics": { "type": "object" },
+        "mediaUrl": { "type": "string" },
+        "date": { "type": "string" },
+        "contentType": { "type": "string" }
+      },
+      "required": ["postId", "creatorId", "platform", "brand"]
+    }
+  },
+  "auth": {
+    "providers": ["emailPassword"]
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile documents."
+    },
+    "/creators/{creatorId}": {
+      "schema": { "$ref": "#/entities/Creator" },
+      "description": "Nationwide South African creator profiles."
+    },
+    "/campaignPosts/{postId}": {
+      "schema": { "$ref": "#/entities/CampaignPost" },
+      "description": "Verified historical campaign posts."
+    }
+  }
+}

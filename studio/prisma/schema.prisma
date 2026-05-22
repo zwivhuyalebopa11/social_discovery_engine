@@ -1,0 +1,223 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+//
+// ─────────────────────────────────────────────
+// CORE APP MODELS (PUBLIC SCHEMA ONLY)
+// ─────────────────────────────────────────────
+//
+
+model users {
+  id            String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  email         String   @unique
+  full_name     String?
+  password_hash String?
+  role          String   @default("user")
+
+  created_at    DateTime @default(now()) @db.Timestamptz(6)
+  updated_at    DateTime @default(now()) @db.Timestamptz(6)
+
+  campaigns     campaigns[]
+  sessions      user_sessions[]
+
+  @@map("users")
+}
+
+model user_sessions {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id    String   @db.Uuid
+  revoked    Boolean  @default(false)
+  created_at DateTime @default(now()) @db.Timestamptz(6)
+  expires_at DateTime @default(dbgenerated("(now() + '7 days'::interval)")) @db.Timestamptz(6)
+
+  user users @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@index([user_id])
+  @@map("user_sessions")
+}
+
+model creators {
+  id              String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+
+  display_name    String
+  handle          String
+  platform        String
+
+  profile_url     String?
+  avatar_url      String?
+  bio             String?
+  location        String?
+  niche           String?
+  primary_niche   String?
+
+  followers       Int      @default(0)
+  engagement_rate Decimal  @default(0)
+
+  created_at      DateTime @default(now()) @db.Timestamptz(6)
+  updated_at      DateTime @default(now()) @db.Timestamptz(6)
+
+  posts           creator_posts[]
+  matches         campaign_matches[]
+  shortlist       shortlist_entries[]
+
+  @@unique([handle, platform])
+  @@index([platform])
+  @@index([followers])
+  @@index([niche])
+  @@map("creators")
+}
+
+model creator_posts {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  creator_id String?  @db.Uuid
+
+  platform   String?
+  post_url   String?  @unique
+
+  caption    String?
+  media_type String?
+  image_url  String?
+  video_url  String?
+  media_urls Json     @default("[]")
+
+  likes      Int      @default(0)
+  comments   Int      @default(0)
+  posted_at  DateTime?
+
+  created_at DateTime @default(now())
+  updated_at DateTime @default(now())
+
+  creator creators? @relation(fields: [creator_id], references: [id], onDelete: Cascade)
+
+  @@index([creator_id])
+  @@index([platform])
+  @@index([posted_at])
+  @@map("creator_posts")
+}
+
+model campaigns {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+
+  user_id     String?  @db.Uuid
+
+  name        String
+  description String?
+  niche       String?
+  platform    String?
+  brand       String?
+  objective   String?
+  location    String?
+
+  budget_min  Decimal?
+  budget_max  Decimal?
+
+  created_at  DateTime @default(now())
+
+  user users? @relation(fields: [user_id], references: [id], onDelete: SetNull)
+
+  matches  campaign_matches[]
+  shortlist shortlist_entries[]
+
+  @@index([user_id])
+  @@map("campaigns")
+}
+
+model campaign_matches {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  campaign_id String?  @db.Uuid
+  creator_id  String?  @db.Uuid
+
+  score       Decimal  @default(0)
+  reason      String?
+
+  created_at  DateTime @default(now()) @db.Timestamptz(6)
+
+  campaign campaigns? @relation(fields: [campaign_id], references: [id], onDelete: Cascade)
+  creator  creators?  @relation(fields: [creator_id], references: [id], onDelete: Cascade)
+
+  @@index([campaign_id])
+  @@index([creator_id])
+  @@map("campaign_matches")
+}
+
+model shortlist_entries {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  campaign_id String   @db.Uuid
+  creator_id  String   @db.Uuid
+
+  created_at  DateTime @default(now()) @db.Timestamptz(6)
+
+  campaign campaigns @relation(fields: [campaign_id], references: [id], onDelete: Cascade)
+  creator  creators  @relation(fields: [creator_id], references: [id], onDelete: Cascade)
+
+  @@unique([campaign_id, creator_id])
+  @@index([campaign_id])
+  @@index([creator_id])
+  @@map("shortlist_entries")
+}
+
+model scrape_jobs {
+  id            String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+
+  source_type   String?
+  source_url    String?
+  platform      String?
+  query         String?
+  requested_by  String?
+
+  status        String   @default("queued")
+  error_message String?
+
+  created_at    DateTime @default(now()) @db.Timestamptz(6)
+  started_at    DateTime?
+  finished_at   DateTime?
+
+  @@index([status])
+  @@map("scrape_jobs")
+}
+
+model failed_searches {
+  id               String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+
+  query            String   @unique
+  search_count     Int      @default(1)
+  status           String   @default("pending")
+
+  last_searched_at DateTime @default(now())
+  resolved_at      DateTime?
+
+  created_at       DateTime @default(now())
+
+  @@index([status])
+  @@map("failed_searches")
+}
+
+model raw_scrape_results {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+
+  query      String?
+  source_url String?
+  raw_data   Json
+
+  created_at DateTime @default(now())
+
+  @@map("raw_scrape_results")
+}
+
+model sync_jobs {
+  id            String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+
+  status        String   @default("pending")
+  source        String?
+
+  started_at    DateTime @default(now())
+  finished_at   DateTime?
+  error_message String?
+
+  @@map("sync_jobs")
+}
